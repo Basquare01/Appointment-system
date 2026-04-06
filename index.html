@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Booking System - Streamline Your Schedule</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#home">
+        <i class="bi bi-calendar-check"></i> AppointmentHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm text-white" href="home.html">Launch App</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section text-white py-5 position-relative overflow-hidden">
+    <div class="hero-background"></div>
+    
+    <div class="container position-relative z-1">
+      <div class="row align-items-center min-vh-75">
+        <div class="col-lg-6 space-y-4">
+          <div class="fade-in-up">
+            <span class="badge bg-light text-primary mb-3">
+              <i class="bi bi-rocket-takeoff"></i> Smart Scheduling
+            </span>
+            <h1 class="display-3 fw-bold mb-4">
+              Never Miss an <span class="text-success">Appointment</span> Again
+            </h1>
+            <p class="lead mb-4 opacity-90">
+              A beautiful, intuitive appointment booking system designed for healthcare providers, service businesses, and consultants. Prevent double bookings, manage schedules effortlessly, and delight your clients.
+            </p>
+            
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="home.html" class="btn btn-success btn-lg shadow-lg">
+                <i class="bi bi-calendar-plus me-2"></i>Start Booking Now
+              </a>
+              <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#featuresModal">
+                <i class="bi bi-star me-2"></i>Explore Features
+              </button>
+            </div>
+
+            <div class="mt-5 pt-3">
+              <p class="small opacity-75 mb-2">Trusted by service providers worldwide</p>
+              <div class="d-flex gap-3">
+                <div class="stat-box">
+                  <h5 class="mb-0">0<span class="text-success">+</span></h5>
+                  <small>Active Users</small>
+                </div>
+                <div class="stat-box">
+                  <h5 class="mb-0">100%</h5>
+                  <small>No Server Needed</small>
+                </div>
+                <div class="stat-box">
+                  <h5 class="mb-0">Free</h5>
+                  <small>Open Source</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 position-relative fade-in-left">
+          <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop" 
+                 alt="Appointment booking illustration" 
+                 class="img-fluid rounded-3xl shadow-lg hero-image">
+            <div class="floating-card">
+              <i class="bi bi-check-circle text-success"></i>
+              <span>Booking Confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Powerful Features</h2>
+        <p class="lead text-muted">Everything you need to manage appointments efficiently</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <h5>Full CRUD Operations</h5>
+            <p>Create, read, update, and delete appointments with ease. Complete lifecycle management in one platform.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h5>Conflict Detection</h5>
+            <p>Intelligent system prevents double bookings automatically. No more scheduling conflicts.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <h5>Calendar View</h5>
+            <p>Beautiful 7-day calendar visualization. Click appointments to edit or manage status.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <h5>Dashboard Analytics</h5>
+            <p>Real-time statistics and insights. Track confirmed, pending, and cancelled bookings.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <h5>Recurring Bookings</h5>
+            <p>Create weekly appointment series automatically. Perfect for regular clients.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-download"></i>
+            </div>
+            <h5>Export & Import</h5>
+            <p>Backup your data as JSON. Restore or migrate appointments anytime, anywhere.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <h5>Smart Search</h5>
+            <p>Filter appointments by name, service, email, date. Find what you need instantly.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-phone"></i>
+            </div>
+            <h5>Mobile Responsive</h5>
+            <p>Works perfectly on phones, tablets, and desktops. Manage on the go.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Why Choose AppointmentHub?</h2>
+        <p class="lead text-muted">Solve real problems with elegant solutions</p>
+      </div>
+
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="benefit-image">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop" 
+                 alt="Appointment management" 
+                 class="img-fluid rounded-3xl shadow-lg">
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="benefit-item">
+            <div class="benefit-number">01</div>
+            <h4>No Server Required</h4>
+            <p>Works entirely in your browser. All data stored locally—no backend costs, no privacy concerns.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-number">02</div>
+            <h4>Prevent Lost Revenue</h4>
+            <p>Automatic conflict detection ensures no double bookings. Never lose a paying client again.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-number">03</div>
+            <h4>Save Time</h4>
+            <p>Reduce administrative burden by 40-60%. Spend more time with clients, less on scheduling.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-number">04</div>
+            <h4>Professional Image</h4>
+            <p>Modern, beautiful interface builds client trust and confidence in your business.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Uses Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Perfect For</h2>
+        <p class="lead text-muted">Designed for any service-based business</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="use-case-card">
+            <div class="use-case-icon">
+              <i class="bi bi-hospital"></i>
+            </div>
+            <h5>Healthcare Providers</h5>
+            <p>Doctors, dentists, therapists, and clinics manage patient appointments conflict-free.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="use-case-card">
+            <div class="use-case-icon">
+              <i class="bi bi-scissors"></i>
+            </div>
+            <h5>Service Businesses</h5>
+            <p>Salons, spas, massage centers, and fitness studios optimize their schedules.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="use-case-card">
+            <div class="use-case-icon">
+              <i class="bi bi-briefcase"></i>
+            </div>
+            <h5>Consultants</h5>
+            <p>Lawyers, accountants, coaches, and advisors manage client meetings professionally.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section text-white py-5 position-relative overflow-hidden">
+    <div class="cta-background"></div>
+    <div class="container position-relative z-1">
+      <div class="text-center">
+        <h2 class="display-4 fw-bold mb-4">Ready to Transform Your Scheduling?</h2>
+        <p class="lead mb-5 opacity-90">Start managing appointments like a pro. No installation, no signup—just pure productivity.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="home.html" class="btn btn-light btn-lg px-5 fw-semibold shadow-lg">
+            <i class="bi bi-rocket me-2"></i>Launch App Now
+          </a>
+          <button class="btn btn-outline-light btn-lg px-5 fw-semibold" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="bi bi-chat-dots me-2"></i>Get in Touch
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h6 class="fw-bold mb-2"><i class="bi bi-calendar-check text-primary"></i> AppointmentHub</h6>
+          <p class="small text-muted">Intelligent appointment management for modern businesses.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h6 class="fw-bold mb-2">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#features" class="text-muted text-decoration-none">Features</a></li>
+            <li><a href="#benefits" class="text-muted text-decoration-none">Benefits</a></li>
+            <li><a href="home.html" class="text-muted text-decoration-none">App</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold mb-2">Built For</h6>
+          <p class="small text-muted">Final Year Project | Modern Web Development | Open Source</p>
+        </div>
+      </div>
+      <hr class="my-3 opacity-25">
+      <div class="text-center text-muted small">
+        <p class="mb-0">&copy; 2026 AppointmentHub. All rights reserved. | Crafted with <i class="bi bi-heart-fill text-danger"></i> for excellence</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Features Modal -->
+  <div class="modal fade" id="featuresModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-star-fill text-warning me-2"></i>All Features</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>CRUD Lifecycle</h6>
+                  <small class="text-muted">Create, Read, Update, Delete appointments</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Conflict Detection</h6>
+                  <small class="text-muted">Automatic overlap prevention</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Calendar View</h6>
+                  <small class="text-muted">7-day visual schedule</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Dashboard</h6>
+                  <small class="text-muted">Real-time analytics</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Recurring Bookings</h6>
+                  <small class="text-muted">Weekly appointment series</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Export/Import</h6>
+                  <small class="text-muted">JSON backup & restore</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Smart Search</h6>
+                  <small class="text-muted">Multi-field filtering</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Status Management</h6>
+                  <small class="text-muted">Pending → Confirmed → Cancelled</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Mobile Responsive</h6>
+                  <small class="text-muted">Works on all devices</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Local Storage</h6>
+                  <small class="text-muted">No server required</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Clean Code</h6>
+                  <small class="text-muted">ES6+ JavaScript</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-list-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h6>Beautiful UI</h6>
+                  <small class="text-muted">Bootstrap 5 with custom styling</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="home.html" class="btn btn-primary">Try App Now</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Get in Touch</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Have questions or feedback? We'd love to hear from you!</p>
+          <p class="mb-0"><strong>This is a demo project.</strong> It's ready to use immediately. No signup required.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="home.html" class="btn btn-primary">Start Using Now</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

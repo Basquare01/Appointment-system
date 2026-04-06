@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Booking System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-light">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <i class="bi bi-arrow-left me-2"></i>Back to Home
+      </a>
+      <span class="navbar-text fw-semibold text-primary">AppointmentHub</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-4">
+    <header class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-primary mb-2">Appointment Booking System</h1>
+      <p class="lead text-muted">Streamline your scheduling with conflict-free bookings system with beautiful calendar views</p>
+    </header>
+
+    <div class="row g-4">
+      <!-- Booking Form -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0" id="form-title">
+              <i class="bi bi-calendar-plus me-2"></i>Book New Appointment
+            </h5>
+          </div>
+          <div class="card-body">
+            <form id="booking-form">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="newClientToggle">
+                    <label class="form-check-label fw-semibold" for="newClientToggle">
+                      Add New Client
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12" id="existingClientFields">
+                  <label for="clientSelect" class="form-label fw-semibold">Select Existing Client</label>
+                  <select class="form-select" id="clientSelect">
+                    <option value="">Select existing client</option>
+                  </select>
+                  <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addClientModal">
+                      <i class="bi bi-plus-circle me-1"></i>Add New Client
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-12 d-none" id="newClientFields">
+                  <div class="border rounded p-3 bg-light">
+                    <h6 class="fw-semibold mb-3">New Client Information</h6>
+                    <div class="row g-2">
+                      <div class="col-12">
+                        <label for="clientName" class="form-label">Client Name</label>
+                        <input type="text" class="form-control" id="clientName" placeholder="John Doe">
+                      </div>
+                      <div class="col-12">
+                        <label for="contactEmail" class="form-label">Contact Email</label>
+                        <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="serviceType" class="form-label fw-semibold">Service Type</label>
+                  <select class="form-select" id="serviceType" required>
+                    <option value="">Choose service</option>
+                    <option value="General Consultation">General Consultation</option>
+                    <option value="Dental Checkup">Dental Checkup</option>
+                    <option value="Eye Test">Eye Test</option>
+                    <option value="Therapy Session">Therapy Session</option>
+                    <option value="Massage">Massage</option>
+                    <option value="Hair Styling">Hair Styling</option>
+                    <option value="Fitness Training">Fitness Training</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="date" class="form-label fw-semibold">Date</label>
+                  <input type="date" class="form-control" id="date" required>
+                </div>
+                <div class="col-6">
+                  <label for="time" class="form-label fw-semibold">Time Slot</label>
+                  <input type="time" class="form-control" id="time" required>
+                </div>
+                <div class="col-6">
+                  <label for="duration" class="form-label fw-semibold">Duration (min)</label>
+                  <input type="number" class="form-control" id="duration" required min="15" max="180" step="15" value="30">
+                </div>
+                <div class="col-6">
+                  <label for="status" class="form-label fw-semibold">Status</label>
+                  <select class="form-select" id="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="notes" class="form-label fw-semibold">Notes</label>
+                  <textarea class="form-control" id="notes" rows="3" placeholder="Additional details, e.g., allergies"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="isRecurring">
+                    <label class="form-check-label" for="isRecurring">
+                      Recurring appointment (weekly)
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary flex-fill" id="submitBtn">
+                  <i class="bi bi-check-circle me-1"></i>Save Appointment
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="resetBtn">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <!-- Controls -->
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label for="searchInput" class="form-label fw-semibold">Search</label>
+                <input type="search" class="form-control" id="searchInput" placeholder="Name, service, email...">
+              </div>
+              <div class="col-md-3">
+                <label for="statusFilter" class="form-label fw-semibold">Status</label>
+                <select class="form-select" id="statusFilter">
+                  <option value="all">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="viewMode" class="form-label fw-semibold">View</label>
+                <select class="form-select" id="viewMode">
+                  <option value="list">List View</option>
+                  <option value="calendar">Calendar View</option>
+                  <option value="dashboard">Dashboard</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-outline-primary w-100" id="exportBtn">
+                  <i class="bi bi-download me-1"></i>Export
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List View -->
+        <div class="card shadow-sm border-0" id="list-view">
+          <div class="card-header bg-light">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-list-ul me-2"></i>Scheduled Appointments
+            </h5>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0" id="appointmentsTable">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div class="card shadow-sm border-0 d-none" id="calendar-view">
+          <div class="card-header bg-light">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-calendar-week me-2"></i>7-Day Calendar
+            </h5>
+          </div>
+          <div class="card-body">
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div class="card shadow-sm border-0 d-none" id="dashboard-view">
+          <div class="card-header bg-light">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-bar-chart me-2"></i>Dashboard
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                  <div class="card-body text-center">
+                    <h3 id="totalAppointments">0</h3>
+                    <p class="mb-0">Total Appointments</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card bg-success text-white">
+                  <div class="card-body text-center">
+                    <h3 id="confirmedAppointments">0</h3>
+                    <p class="mb-0">Confirmed</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                  <div class="card-body text-center">
+                    <h3 id="pendingAppointments">0</h3>
+                    <p class="mb-0">Pending</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card bg-danger text-white">
+                  <div class="card-body text-center">
+                    <h3 id="cancelledAppointments">0</h3>
+                    <p class="mb-0">Cancelled</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h6>Upcoming Appointments (Next 7 Days)</h6>
+              <div id="upcomingList" class="list-group"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast align-items-center text-white bg-primary border-0 position-fixed bottom-0 end-0 m-3" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div class="modal fade" id="addClientModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add New Client</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="newClientName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="newClientName" placeholder="John Doe" required>
+              </div>
+              <div class="col-12">
+                <label for="newClientEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="newClientEmail" placeholder="john@example.com" required>
+              </div>
+              <div class="col-12">
+                <label for="newClientPhone" class="form-label">Phone Number (Optional)</label>
+                <input type="tel" class="form-control" id="newClientPhone" placeholder="(555) 123-4567">
+              </div>
+              <div class="col-12">
+                <label for="newClientNotes" class="form-label">Notes (Optional)</label>
+                <textarea class="form-control" id="newClientNotes" rows="2" placeholder="Additional client information"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="addClientBtn">Add Client</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment Notification Modal -->
+    <div class="modal fade" id="notificationModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header" id="notificationHeader">
+            <h5 class="modal-title" id="notificationTitle">
+              <i class="bi bi-bell-fill me-2"></i>Appointment Notification
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert" id="notificationAlert" role="alert">
+              <h6 id="notificationMessage"></h6>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-calendar-event me-2"></i>Appointment Details</h6>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <strong>Client:</strong><br>
+                    <span id="notifyClientName"></span><br>
+                    <small class="text-muted" id="notifyClientEmail"></small>
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Service:</strong><br>
+                    <span id="notifyServiceType"></span>
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Date & Time:</strong><br>
+                    <span id="notifyDateTime"></span>
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Status:</strong><br>
+                    <span id="notifyStatus" class="status-pill"></span>
+                  </div>
+                  <div class="col-12" id="notifyNotesSection">
+                    <strong>Notes:</strong><br>
+                    <span id="notifyNotes"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <h6><i class="bi bi-share me-2"></i>Share Appointment Details</h6>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-outline-primary btn-sm" id="emailNotificationBtn">
+                  <i class="bi bi-envelope me-1"></i>Email Client
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="printNotificationBtn">
+                  <i class="bi bi-printer me-1"></i>Print
+                </button>
+                <button type="button" class="btn btn-outline-info btn-sm" id="copyNotificationBtn">
+                  <i class="bi bi-clipboard me-1"></i>Copy Details
+                </button>
+                <button type="button" class="btn btn-outline-success btn-sm" id="smsNotificationBtn">
+                  <!-- <i class="bi bi-chat-text me-1"></i>SMS Template -->
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" id="sendNotificationBtn">
+              <i class="bi bi-send me-1"></i>Send Notification
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal fade" id="importModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Import Appointments</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="file" class="form-control" id="importFile" accept=".json">
+            <small class="text-muted">Upload a JSON file exported from this system.</small>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="importBtn">Import</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
